@@ -31,7 +31,7 @@ CASES = [
     ('query_list', lambda: isinstance(_m().box_query(IT, 0, 0, 3, 3), list)),
     ('query_all', lambda: (_m().box_query(IT, 0, 0, 3, 3), sorted(_m().box_query(IT, 0, 0, 3, 3)))[1] == ['a', 'b', 'c', 'd']),
     ('query_narrow', lambda: _m().box_query(IT, 0, 0, 0, 0) == ['a']),
-    ('query_matches_scan', lambda: (_m().box_query(IT, 1, 1, 2, 2), sorted(t for x, y, t in IT if 1 <= x <= 2 and 1 <= y <= 2))[1]),
+    ('query_matches_scan', lambda: _m().box_query(IT, 1, 1, 2, 2) == sorted(t for x, y, t in IT if 1 <= x <= 2 and 1 <= y <= 2)),
     ('query_outside', lambda: _m().box_query(IT, 0, 3, 0, 3) == []),
     ('intervals_bound', lambda: (_m().intervals(0, 0, 3, 3), _m().intervals(0, 0, 3, 3) <= 16)[1]),
     ('sort_sorted', lambda: (_m().sort_keys(IT), [k for k, _ in _m().sort_keys(IT)] == sorted(k for k, _ in _m().sort_keys(IT)))[1]),
